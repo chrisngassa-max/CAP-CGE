@@ -1,0 +1,80 @@
+/*
+ * CAP CGE — variables de design centralisées.
+ * Contrastes vérifiés (WCAG AA) sur le fond ivoire et sur blanc :
+ *   texte #202923 ≈ 14,5:1 · texte secondaire #4E5A53 ≈ 6,6:1
+ *   vert #174C3C ≈ 9,0:1 · ocre texte #8A5418 ≈ 5,7:1 · erreur #9B2C2C ≈ 7,1:1
+ * L'ocre clair #C98A3A est réservé aux éléments décoratifs (jamais au texte).
+ */
+:root {
+  /* Couleurs */
+  --c-bg: #f7f5ef;
+  --c-surface: #ffffff;
+  --c-surface-sunk: #efede5;
+  --c-green: #174c3c;
+  --c-green-hover: #0f3a2d;
+  --c-green-pressed: #0a2c22;
+  --c-green-soft: #e9f0e9;
+  --c-green-line: #c5d6c9;
+  --c-text: #202923;
+  --c-text-muted: #4e5a53;
+  --c-border: #d9d5c9;
+  --c-border-strong: #a9a597;
+  --c-ocre: #8a5418;
+  --c-ocre-deco: #c98a3a;
+  --c-ocre-soft: #f6ecdc;
+  --c-danger: #9b2c2c;
+  --c-danger-soft: #f8e7e4;
+  --c-focus: #174c3c;
+  --c-on-green: #ffffff;
+
+  /* Typographie */
+  --font-serif: 'Lora Variable', 'Lora', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Source Sans 3 Variable', 'Source Sans 3', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  --fs-xs: 0.8125rem;   /* 13 */
+  --fs-sm: 0.9375rem;   /* 15 */
+  --fs-md: 1.0625rem;   /* 17 — texte courant */
+  --fs-lg: 1.1875rem;   /* 19 */
+  --fs-xl: clamp(1.3rem, 1.15rem + 0.6vw, 1.55rem);
+  --fs-2xl: clamp(1.6rem, 1.3rem + 1.2vw, 2.1rem);
+  --fs-3xl: clamp(2rem, 1.5rem + 2.2vw, 3.1rem);
+
+  --lh-tight: 1.2;
+  --lh-snug: 1.4;
+  --lh-body: 1.6;
+
+  /* Espacements (base 4 px) */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+
+  /* Formes */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --r-pill: 999px;
+  --shadow-1: 0 1px 2px rgba(32, 41, 35, 0.06), 0 1px 1px rgba(32, 41, 35, 0.04);
+  --shadow-2: 0 6px 24px -10px rgba(32, 41, 35, 0.22);
+
+  /* Mise en page */
+  --w-page: 72rem;
+  --w-read: 42rem;
+  --gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
+  --tap: 44px;
+  --header-h: 64px;
+
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur: 160ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur: 0ms;
+  }
+}
