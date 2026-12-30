@@ -50,6 +50,7 @@ export async function authRequest(path, req) {
   // The browser receives the HttpOnly cookie, never a redundant session token in JSON.
   if (path === "sign-in/email-otp")
     return Response.json({ ok: true }, { status: upstream.status, headers: h });
+  if (path === "get-session" && data?.session) delete data.session.token;
   return Response.json(data, { status: upstream.status, headers: h });
 }
 export async function session(req) {

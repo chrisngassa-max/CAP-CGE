@@ -6,7 +6,7 @@ GitHub, Vercel et Neon imposés pour la refonte. Préserver tout travail et tout
 
 ## Structure retenue
 
-Une application React/Vite, une fonction Vercel et Postgres Neon. Les domaines du moteur actuel sont réutilisés pour conserver les règles validées : deux essais, indices, gains, crédits, classements volontaires et collecte bêta. Les 44 vidéos déjà présentes restent dans R2 privé ; Vercel contrôle leur accès puis fournit une adresse signée. Aucun transfert de 8,86 Go inutile.
+Une application React/Vite, une fonction Vercel et Postgres Neon. Les domaines du moteur actuel sont réutilisés pour conserver les règles validées : deux essais, indices, gains, crédits, classements volontaires et collecte bêta. Les 44 vidéos déjà présentes restent dans R2 privé ; Le contrôle d’accès et la signature sont préparés ; le raccordement vidéo de la nouvelle plateforme reste à terminer. Aucun transfert de 8,86 Go inutile.
 
 `legacy/` contient les sources récupérées. `server/legacy-profile.mjs` adapte l’état à Neon. Les données pédagogiques exactes sont séparées des sources publiques et leur manifeste permet de contrôler la préservation. Le prototype Git historique est déplacé dans `archive/` et reste récupérable à son commit d’origine.
 
@@ -32,4 +32,8 @@ Le tableau admin lit les comptes et les services réellement raccordés, permet 
 
 Référence : image fournie dans le fil. Fond lavande, cadre blanc arrondi, barre violette, cartes denses, trois entrées et panneau de méthode. Manrope remplace une police non identifiable à partir de la seule capture. Les trois illustrations proviennent de la référence et restent soumises à confirmation des droits. Le contenu est adapté aux cours et aux actions du BTS. Sur téléphone, les cartes passent dans un ordre de lecture vertical.
 
-Administration compl�t�e : t�ches d�activit� persistantes ; cr�ation et r�vocation d�acc�s agent de lecture globale, expiration � 30 jours, cl� affich�e une seule fois et empreinte seule stock�e. Aucun agent connect� automatiquement.
+Administration complétée : tâches d’activité persistantes ; création et révocation d’accès agent de lecture globale, expiration à 30 jours, clé affichée une seule fois et empreinte seule stockée. Aucun agent connecté automatiquement.
+
+## Raccordements vérifiés sur preview
+
+Neon est maintenant connecté : projet dédié, branche preview isolée, Auth courriel et six tables applicatives. Les supports privés sont dans un bucket Neon lié à cette branche ; 247 objets, 97 292 477 octets, empreintes et tailles contrôlées. Les PDF sont fournis après contrôle de session par adresse temporaire. Aucun compte réel, progression ni profil de l’ancien site n’a été importé. La branche main Neon reste sans migration applicative. Le relais vidéo Cloudflare distinct n’a pas été créé : le connecteur dispose de la lecture, sa tentative d’écriture répond 403.

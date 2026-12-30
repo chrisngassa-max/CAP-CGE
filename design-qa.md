@@ -18,8 +18,10 @@ Le menu mobile caché est retiré du parcours accessible. Le lien d’évitement
 
 ## Limites
 
-La connexion OTP réelle et les vues privées restent bloquées par l’accès Neon absent. Les contrôles d’identité réels, la migration des états et la lecture R2 dans la nouvelle plateforme ne sont pas validés. Les pages légales portent explicitement les informations manquantes de l’éditeur. Aucun résultat de conformité réglementaire ou de charge n’est revendiqué.
+Neon est connecté et les supports privés sont transférés. La réception du courriel OTP et les vues authentifiées restent à tester avec une connexion réelle. Les contrôles d’identité réels, la migration des états et la lecture R2 dans la nouvelle plateforme ne sont pas validés. Les pages légales portent explicitement les informations manquantes de l’éditeur. Aucun résultat de conformité réglementaire ou de charge n’est revendiqué.
 
 final result: blocked
 
-Motif : mise en service privée, conformité de publication et validation après connexion Neon encore nécessaires. L’interface locale publique a été contrôlée, mais l’ensemble ne peut pas être livré comme terminé à 100 %.
+Motif : mise en service privée, conformité de publication et validation des parcours authentifiés encore nécessaires. L’interface locale publique a été contrôlée, mais l’ensemble ne peut pas être livré comme terminé à 100 %.
+
+Complément : 235 caractères altérés par un ancien décodage ont été restaurés dans App.tsx ; la documentation d’architecture est normalisée en UTF-8. Vérifier le texte rendu après le déploiement correspondant.
