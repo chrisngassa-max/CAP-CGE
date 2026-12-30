@@ -27,6 +27,14 @@
       "destination": "/api"
     },
     {
+      "source": "/:name(seance-[0-9]+|manga|kawaii|comics|equipement|action|ville|pastel|heros|techno|panoplies|gadgets|objets|lora|source-sans-3).:extension(jpg|webp|png|woff2)",
+      "destination": "/api"
+    },
+    {
+      "source": "/fiche:number([123]).pdf",
+      "destination": "/api"
+    },
+    {
       "source": "/:path(state|catalog|available|mode|progress|answer|hint|help|ranking|participation|beta|students|offers|buy|logout)",
       "destination": "/api"
     },

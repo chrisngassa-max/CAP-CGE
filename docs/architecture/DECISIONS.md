@@ -31,3 +31,5 @@ Le tableau admin lit les comptes et les services rÃ©ellement raccordÃ©s, permet 
 ## Graphisme
 
 RÃ©fÃ©rence : image fournie dans le fil. Fond lavande, cadre blanc arrondi, barre violette, cartes denses, trois entrÃ©es et panneau de mÃ©thode. Manrope remplace une police non identifiable Ã  partir de la seule capture. Les trois illustrations proviennent de la rÃ©fÃ©rence et restent soumises Ã  confirmation des droits. Le contenu est adaptÃ© aux cours et aux actions du BTS. Sur tÃ©lÃ©phone, les cartes passent dans un ordre de lecture vertical.
+
+Administration complétée : tâches d’activité persistantes ; création et révocation d’accès agent de lecture globale, expiration à 30 jours, clé affichée une seule fois et empreinte seule stockée. Aucun agent connecté automatiquement.

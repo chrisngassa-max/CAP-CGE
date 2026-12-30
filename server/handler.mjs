@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { createHash } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import {
   S3Client,
   GetObjectCommand,
@@ -127,6 +127,29 @@ export async function handle(req) {
       return fail(429, "Patientez une minute avant de réessayer.");
     return authRequest(p.slice(6), req);
   }
+  if (p === "/v1/overview") {
+    if (req.method !== "GET") return fail(405, "Lecture seule.");
+    const token = req.headers
+      .get("authorization")
+      ?.match(/^Bearer (cap_[A-Za-z0-9_-]{43})$/)?.[1];
+    if (!token) return fail(401, "Accès agent requis.");
+    const hash = createHash("sha256").update(token).digest("hex");
+    const row = (
+      await pool.query(
+        "SELECT g.id FROM app_agent_credentials g JOIN app_accounts a ON a.id=g.owner_id WHERE g.secret_hash=$1 AND g.active AND g.expires_at>now() AND a.active AND a.role='admin'",
+        [hash],
+      )
+    ).rows[0];
+    if (!row) return fail(403, "Accès agent non valide.");
+    if (!(await limited("agent:" + row.id, 30, 60)))
+      return fail(429, "Limite de lecture atteinte.");
+    const counts = (
+      await pool.query(
+        "SELECT count(*)::int AS accounts,count(*) FILTER(WHERE active)::int AS active FROM app_accounts",
+      )
+    ).rows[0];
+    return json({ courses: 44, counts, scope: "overview:read" });
+  }
   const account = await identity(req);
   if (!account) return fail(401, "Connectez-vous pour ouvrir votre espace.");
   if (p === "/me")
@@ -140,6 +163,82 @@ export async function handle(req) {
   if (p.startsWith("/admin")) {
     if (account.role !== "admin")
       return fail(403, "Accès réservé à l’administration.");
+    if (p === "/admin/tasks" && !post)
+      return json(
+        (
+          await pool.query(
+            "SELECT id,title,completed,created_at FROM app_business_tasks ORDER BY completed,created_at DESC LIMIT 200",
+          )
+        ).rows,
+      );
+    if (p === "/admin/tasks" && post) {
+      const b = await req.json();
+      if (
+        b.id &&
+        /^[0-9a-f-]{36}$/.test(b.id) &&
+        typeof b.completed === "boolean"
+      )
+        await pool.query(
+          "UPDATE app_business_tasks SET completed=$1 WHERE id=$2",
+          [b.completed, b.id],
+        );
+      else if (
+        typeof b.title === "string" &&
+        b.title.trim().length > 0 &&
+        b.title.trim().length <= 200
+      )
+        await pool.query("INSERT INTO app_business_tasks(title) VALUES($1)", [
+          b.title.trim(),
+        ]);
+      else return fail(400, "Action non valide.");
+      await pool.query(
+        "INSERT INTO app_audit(account_id,action) VALUES($1,$2)",
+        [account.id, b.id ? "task.update" : "task.create"],
+      );
+      return json({ ok: true });
+    }
+    if (p === "/admin/agents" && !post)
+      return json(
+        (
+          await pool.query(
+            "SELECT id,name,active,expires_at,created_at FROM app_agent_credentials WHERE owner_id=$1 ORDER BY created_at DESC",
+            [account.id],
+          )
+        ).rows,
+      );
+    if (p === "/admin/agents" && post) {
+      const b = await req.json();
+      if (b.id && /^[0-9a-f-]{36}$/.test(b.id)) {
+        await pool.query(
+          "UPDATE app_agent_credentials SET active=false WHERE id=$1 AND owner_id=$2",
+          [b.id, account.id],
+        );
+        await pool.query(
+          "INSERT INTO app_audit(account_id,action,resource) VALUES($1,$2,$3)",
+          [account.id, "agent.revoke", b.id],
+        );
+        return json({ ok: true });
+      }
+      if (typeof b.name !== "string" || !b.name.trim() || b.name.length > 60)
+        return fail(400, "Nom d’agent invalide.");
+      const token = "cap_" + randomBytes(32).toString("base64url"),
+        hash = createHash("sha256").update(token).digest("hex");
+      const created = (
+        await pool.query(
+          "INSERT INTO app_agent_credentials(name,secret_hash,owner_id) VALUES($1,$2,$3) RETURNING id,expires_at",
+          [b.name.trim(), hash, account.id],
+        )
+      ).rows[0];
+      await pool.query(
+        "INSERT INTO app_audit(account_id,action,resource) VALUES($1,$2,$3)",
+        [account.id, "agent.create", created.id],
+      );
+      return json({
+        token,
+        expires_at: created.expires_at,
+        scope: "overview:read",
+      });
+    }
     if (p === "/admin/overview") {
       const counts = (
         await pool.query(
@@ -208,6 +307,7 @@ export async function handle(req) {
     return asset(name, req.method);
   }
   if (p === "/catalog") return json(await internal("catalog"));
+  if (/^\/fiche[123]\.pdf$/.test(p)) return asset(p.slice(1), req.method);
   if (p === "/available") {
     if (!process.env.R2_ACCESS_KEY_ID) return json([]);
     const s3 = new S3Client({

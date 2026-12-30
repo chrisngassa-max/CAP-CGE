@@ -1947,3 +1947,70 @@ footer {
 .art-2 {
   background-position: -747px -101px;
 }
+.admin-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  max-width: 650px;
+  margin: 25px 0;
+}
+.admin-form label {
+  grid-column: 1/-1;
+  font-size: 12px;
+  font-weight: 650;
+}
+.admin-form input,
+.agent-secret input {
+  border: 1px solid #dcd5ec;
+  border-radius: 9px;
+  padding: 12px;
+  background: var(--paper);
+  color: inherit;
+  width: 100%;
+}
+.admin-task-list {
+  padding: 0;
+  list-style: none;
+}
+.admin-task-list li {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.admin-task-list label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.admin-task-list input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--violet);
+}
+.agent-secret {
+  background: var(--lavender);
+  padding: 20px;
+  border-radius: 12px;
+  display: grid;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+.agent-secret label {
+  font-size: 12px;
+}
+.agent-secret input {
+  font-family: monospace;
+  font-size: 11px;
+}
+@media (max-width: 480px) {
+  .admin-form {
+    grid-template-columns: 1fr;
+  }
+  .admin-form label {
+    grid-column: 1;
+  }
+}

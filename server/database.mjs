@@ -1,5 +1,10 @@
 import { Pool, neonConfig } from "@neondatabase/serverless";
 import ws from "ws";
+try {
+  process.loadEnvFile(".env");
+} catch (error) {
+  if (error.code !== "ENOENT") throw error;
+}
 neonConfig.webSocketConstructor = ws;
 export const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
@@ -17,11 +22,14 @@ export async function accountFor(user) {
     .filter(Boolean);
   const role = admins.includes(user.email?.toLowerCase()) ? "admin" : "student";
   const result = await pool.query(
-    `INSERT INTO app_accounts(auth_user_id,display_name,role) VALUES($1,$2,$3) ON CONFLICT(auth_user_id) DO UPDATE SET role=EXCLUDED.role RETURNING *`,
-    [user.id, (user.name || "Étudiant").slice(0, 40), role],
+    `INSERT INTO app_accounts(auth_user_id,display_name,role,active) VALUES($1,$2,$3,$4) ON CONFLICT(auth_user_id) DO UPDATE SET role=EXCLUDED.role RETURNING *`,
+    [user.id, (user.name || "Étudiant").slice(0, 40), role, role === "admin"],
   );
   if (!result.rows[0].active)
-    throw Object.assign(Error("Compte suspendu."), { status: 403 });
+    throw Object.assign(
+      Error("Accès non activé. Contactez l’administrateur."),
+      { status: 403 },
+    );
   return result.rows[0];
 }
 export async function limited(key, max = 12, seconds = 60) {

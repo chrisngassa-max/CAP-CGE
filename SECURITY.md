@@ -19,3 +19,5 @@ Avant ouverture publique, configurer un contact de sÃ©curitÃ© de lâ€™Ã©diteur. E
 ## Limites de validation
 
 Les tests locaux couvrent le refus dâ€™accÃ¨s sans configuration, les mutations dâ€™origine Ã©trangÃ¨re et les rÃ¨gles de gains. Ils ne remplacent pas un essai rÃ©el de connexion Neon, de suspension, de reprise multiappareil et de restauration de la base. Ces contrÃ´les sont obligatoires avant bascule.
+
+Les accès agents sont limités à overview:read, sans données personnelles, expirent après 30 jours et sont révocables par leur propriétaire. La validité du compte administrateur propriétaire est revérifiée à chaque appel. Aucun accès n’est créé sans action dans le tableau administrateur.

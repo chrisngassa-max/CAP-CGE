@@ -109,13 +109,13 @@ export default function App() {
       to: "cours",
     },
     {
-      title: "Passer à la pratique",
+      title: "Passer Ã  la pratique",
       text: "Essayer, puis comprendre.",
       icon: PencilLine,
       to: "cours",
     },
     {
-      title: "Avancer à son rythme",
+      title: "Avancer Ã  son rythme",
       text: "Retrouver sa progression.",
       icon: GraduationCap,
       to: "progression",
@@ -195,7 +195,7 @@ export default function App() {
               <MagnifyingGlass size={16} />
               <input
                 aria-label="Rechercher un cours"
-                placeholder="Rechercher un cours…"
+                placeholder="Rechercher un coursâ€¦"
                 value={search}
                 onChange={(e) => {
                   setSearch(e.target.value);
@@ -209,7 +209,7 @@ export default function App() {
                 className="theme-toggle"
                 onClick={() => setDark(!dark)}
                 aria-label={
-                  dark ? "Activer le thème clair" : "Activer le thème sombre"
+                  dark ? "Activer le thÃ¨me clair" : "Activer le thÃ¨me sombre"
                 }
                 aria-pressed={dark}
               >
@@ -222,7 +222,7 @@ export default function App() {
                 aria-label="Informations du site"
                 onClick={() =>
                   setNotice(
-                    "La nouvelle plateforme est en préparation. La connexion s’ouvrira après raccordement des services.",
+                    "La nouvelle plateforme est en prÃ©paration. La connexion sâ€™ouvrira aprÃ¨s raccordement des services.",
                   )
                 }
               >
@@ -239,14 +239,14 @@ export default function App() {
               <>
                 <section className="welcome-row">
                   <div className="greeting">
-                    <p className="eyebrow">TON ESPACE DE TRAVAIL · BTS</p>
+                    <p className="eyebrow">TON ESPACE DE TRAVAIL Â· BTS</p>
                     <h1>
                       {user
                         ? "Bonjour, " + user.name.split(" ")[0] + "."
                         : "Bonjour."}
                       <br />
-                      Qu’allez-vous
-                      <br className="desktop-break" /> apprendre aujourd’hui ?
+                      Quâ€™allez-vous
+                      <br className="desktop-break" /> apprendre aujourdâ€™hui ?
                     </h1>
                     <p>
                       Un cours, un peu de pratique.
@@ -263,7 +263,7 @@ export default function App() {
                     aria-label="Choisir un cours"
                   >
                     <BookOpen size={24} weight="duotone" />
-                    <span>Choisir une séance</span>
+                    <span>Choisir une sÃ©ance</span>
                     <span className="plus">+</span>
                   </a>
                   <div className="feature-cards">
@@ -286,15 +286,15 @@ export default function App() {
                 <div className="dashboard-grid">
                   <section className="card notices">
                     <div className="card-head">
-                      <h2>À portée de main</h2>
+                      <h2>Ã€ portÃ©e de main</h2>
                       <BookmarkSimple size={15} />
                     </div>
                     <a className="floating-note" href="#cours">
                       <span className="pill mint">POUR COMMENCER</span>
                       <h3>Les bases de la CGE</h3>
-                      <p>Comprendre l’épreuve et trouver sa méthode.</p>
+                      <p>Comprendre lâ€™Ã©preuve et trouver sa mÃ©thode.</p>
                       <span className="note-meta">
-                        Séance 01 <ArrowUpRight size={16} />
+                        SÃ©ance 01 <ArrowUpRight size={16} />
                       </span>
                     </a>
                     <a
@@ -304,10 +304,10 @@ export default function App() {
                     >
                       <BookmarkSimple size={18} />
                       <div>
-                        <h3>Mes cours enregistrés</h3>
+                        <h3>Mes cours enregistrÃ©s</h3>
                         <p>
                           {saved.length
-                            ? saved.length + " cours à retrouver"
+                            ? saved.length + " cours Ã  retrouver"
                             : "Un clic sur le marque-page suffit."}
                         </p>
                       </div>
@@ -316,23 +316,23 @@ export default function App() {
                   </section>
                   <section className="card assignment">
                     <div className="card-head">
-                      <h2>Ma prochaine séance</h2>
-                      <span className="muted">À mon rythme</span>
+                      <h2>Ma prochaine sÃ©ance</h2>
+                      <span className="muted">Ã€ mon rythme</span>
                     </div>
                     <div className="tags">
-                      <span>Méthode</span>
+                      <span>MÃ©thode</span>
                       <span>Analyse de texte</span>
                     </div>
                     <h3>
                       Lire un texte,
                       <br />
-                      repérer ce qui compte.
+                      repÃ©rer ce qui compte.
                     </h3>
-                    <p>La méthode QQOQCCP, étape par étape.</p>
+                    <p>La mÃ©thode QQOQCCP, Ã©tape par Ã©tape.</p>
                     <div className="assignment-meta">
-                      <span className="pill mint">Séance 15</span>
+                      <span className="pill mint">SÃ©ance 15</span>
                       <span>
-                        Texte littéraire <BookOpen size={14} />
+                        Texte littÃ©raire <BookOpen size={14} />
                       </span>
                     </div>
                     <button
@@ -341,13 +341,13 @@ export default function App() {
                     >
                       <span className="tiny-plus">+</span>
                       {user
-                        ? "Ouvrir la séance"
+                        ? "Ouvrir la sÃ©ance"
                         : "Me connecter pour commencer"}
                     </button>
                   </section>
                   <section className="card method-card">
                     <div className="card-head">
-                      <h2>Le fil de la méthode</h2>
+                      <h2>Le fil de la mÃ©thode</h2>
                       <Notebook size={18} />
                     </div>
                     <div className="step-days">
@@ -366,12 +366,12 @@ export default function App() {
                       {
                         n: "2",
                         title: "Expliquer",
-                        text: "Relier un indice à ce qu’il signifie.",
+                        text: "Relier un indice Ã  ce quâ€™il signifie.",
                       },
                       {
                         n: "3",
-                        title: "Rédiger",
-                        text: "Construire une réponse claire.",
+                        title: "RÃ©diger",
+                        text: "Construire une rÃ©ponse claire.",
                       },
                     ].map((s) => (
                       <div className="method-step" key={s.n}>
@@ -394,7 +394,7 @@ export default function App() {
                       <div className="course-row" key={c.id}>
                         <div>
                           <span className="eyebrow">
-                            SÉANCE {String(c.number).padStart(2, "0")}
+                            SÃ‰ANCE {String(c.number).padStart(2, "0")}
                           </span>
                           <h3>{c.title}</h3>
                         </div>
@@ -417,7 +417,7 @@ export default function App() {
                     <h2>
                       Une pause,
                       <br />
-                      un défi ?
+                      un dÃ©fi ?
                     </h2>
                     <p>
                       Un club pour avancer.
@@ -425,7 +425,7 @@ export default function App() {
                       Le jeu reste votre choix.
                     </p>
                     <a className="button ink" href="#club">
-                      Découvrir le club <ArrowRight size={14} />
+                      DÃ©couvrir le club <ArrowRight size={14} />
                     </a>
                   </section>
                   <div className="last-column">
@@ -433,8 +433,8 @@ export default function App() {
                       <a href="#cours" className="card stat">
                         <span className="stat-circle mint-circle">44</span>
                         <div>
-                          <h3>LES SÉANCES</h3>
-                          <p>Votre bibliothèque</p>
+                          <h3>LES SÃ‰ANCES</h3>
+                          <p>Votre bibliothÃ¨que</p>
                         </div>
                       </a>
                       <a
@@ -444,7 +444,7 @@ export default function App() {
                       >
                         <span className="stat-circle rose-circle">31</span>
                         <div>
-                          <h3>LA MÉTHODE</h3>
+                          <h3>LA MÃ‰THODE</h3>
                           <p>Les gestes du BTS</p>
                         </div>
                       </a>
@@ -470,10 +470,11 @@ export default function App() {
             {page === "cours" && (
               <>
                 <div className="page-title">
-                  <p className="eyebrow">LA BIBLIOTHÈQUE CAP CGE</p>
-                  <h1>Un cours pour chaque étape.</h1>
+                  <p className="eyebrow">LA BIBLIOTHÃˆQUE CAP CGE</p>
+                  <h1>Un cours pour chaque Ã©tape.</h1>
                   <p>
-                    Comprendre la méthode, s’entraîner et construire sa culture.
+                    Comprendre la mÃ©thode, sâ€™entraÃ®ner et construire sa
+                    culture.
                   </p>
                 </div>
                 <div className="catalog-tools">
@@ -484,7 +485,7 @@ export default function App() {
                   >
                     {[
                       ["tous", "Tous les cours"],
-                      ["methode", "La méthode"],
+                      ["methode", "La mÃ©thode"],
                       ["theme", "Le vrai et le faux"],
                       ["favoris", "Mes favoris"],
                     ].map(([key, title]) => (
@@ -502,13 +503,13 @@ export default function App() {
                     <input
                       value={search}
                       onChange={(e) => setSearch(e.target.value)}
-                      placeholder="Un mot dans le titre…"
+                      placeholder="Un mot dans le titreâ€¦"
                       aria-label="Filtrer par titre"
                     />
                   </label>
                 </div>
                 <p className="muted" role="status">
-                  {filtered.length} séance{filtered.length !== 1 ? "s" : ""}
+                  {filtered.length} sÃ©ance{filtered.length !== 1 ? "s" : ""}
                 </p>
                 <div className="catalog-grid">
                   {filtered.map((c) => (
@@ -534,12 +535,12 @@ export default function App() {
                         </button>
                       </div>
                       <p className="eyebrow">
-                        {c.number <= 31 ? "LA MÉTHODE" : "LE VRAI ET LE FAUX"} ·
-                        SÉANCE {c.number}
+                        {c.number <= 31 ? "LA MÃ‰THODE" : "LE VRAI ET LE FAUX"}{" "}
+                        Â· SÃ‰ANCE {c.number}
                       </p>
                       <h2>{c.title}</h2>
                       <p>
-                        {c.chapters} passages · {Math.round(c.duration / 60)}{" "}
+                        {c.chapters} passages Â· {Math.round(c.duration / 60)}{" "}
                         min
                       </p>
                       <button
@@ -556,7 +557,7 @@ export default function App() {
                   <div className="empty card">
                     <BookmarkSimple size={38} />
                     <h2>Aucun cours ici pour le moment.</h2>
-                    <p>Essayez un autre mot ou enregistrez une séance.</p>
+                    <p>Essayez un autre mot ou enregistrez une sÃ©ance.</p>
                     <button
                       className="button primary"
                       onClick={() => {
@@ -589,8 +590,8 @@ export default function App() {
                 <h1>Chaque pas compte.</h1>
                 <p>
                   {user
-                    ? "Votre progression est enregistrée pendant les séances. Retrouvez-la dans votre atelier."
-                    : "Connectez-vous pour retrouver les cours commencés et votre progression sur vos appareils."}
+                    ? "Votre progression est enregistrÃ©e pendant les sÃ©ances. Retrouvez-la dans votre atelier."
+                    : "Connectez-vous pour retrouver les cours commencÃ©s et votre progression sur vos appareils."}
                 </p>
                 <a
                   className="button primary"
@@ -608,31 +609,31 @@ export default function App() {
                 <h1>Apprendre. Essayer. Avancer.</h1>
                 <p>
                   Avec un personnage, sans personnage, ou sans jouer : vos cours
-                  restent accessibles. Vos réussites peuvent rapporter des
-                  points et des crédits pédagogiques.
+                  restent accessibles. Vos rÃ©ussites peuvent rapporter des
+                  points et des crÃ©dits pÃ©dagogiques.
                 </p>
                 <div className="club-options">
                   <div>
                     <Users size={30} />
-                    <h2>Un personnage à choisir</h2>
+                    <h2>Un personnage Ã  choisir</h2>
                     <p>18 figurines et leurs accessoires.</p>
                   </div>
                   <div>
                     <ChartLine size={30} />
-                    <h2>Des défis à votre rythme</h2>
+                    <h2>Des dÃ©fis Ã  votre rythme</h2>
                     <p>Un classement facultatif.</p>
                   </div>
                   <div>
                     <Gift size={30} />
-                    <h2>Une réserve à conserver</h2>
-                    <p>Vos points et vos crédits restent distincts.</p>
+                    <h2>Une rÃ©serve Ã  conserver</h2>
+                    <p>Vos points et vos crÃ©dits restent distincts.</p>
                   </div>
                 </div>
                 <a
                   className="button primary"
                   href={user ? "#atelier/accueil" : "#connexion"}
                 >
-                  {user ? "Ouvrir mon club" : "Me connecter pour découvrir"}
+                  {user ? "Ouvrir mon club" : "Me connecter pour dÃ©couvrir"}
                   <ArrowRight />
                 </a>
               </div>
@@ -658,7 +659,7 @@ export default function App() {
               ) : (
                 <div className="card empty">
                   <ShieldCheck size={48} />
-                  <h1>Espace d’administration</h1>
+                  <h1>Espace dâ€™administration</h1>
                   <p>
                     Connectez-vous avec votre compte administrateur pour piloter
                     le site.
@@ -686,20 +687,20 @@ export default function App() {
             ].includes(page) &&
               !page.startsWith("atelier/") && (
                 <div className="card empty">
-                  <h1>Cette page n’existe pas.</h1>
+                  <h1>Cette page nâ€™existe pas.</h1>
                   <a className="button primary" href="#accueil">
-                    Revenir à mon espace
+                    Revenir Ã  mon espace
                   </a>
                 </div>
               )}
           </main>
           <footer>
-            <span>CAP CGE · Culture générale et expression</span>
+            <span>CAP CGE Â· Culture gÃ©nÃ©rale et expression</span>
             <nav aria-label="Informations">
               {[
-                ["legal", "Mentions légales"],
-                ["confidentialite", "Confidentialité"],
-                ["accessibilite", "Accessibilité"],
+                ["legal", "Mentions lÃ©gales"],
+                ["confidentialite", "ConfidentialitÃ©"],
+                ["accessibilite", "AccessibilitÃ©"],
                 ["sources", "Sources"],
               ].map(([id, t]) => (
                 <a href={"#" + id} key={id}>
@@ -772,15 +773,16 @@ function Login({
     <section className="login-wrap">
       <div className="login-art">
         <BookOpen size={105} weight="duotone" />
-        <p className="eyebrow">CAP CGE · BTS</p>
+        <p className="eyebrow">CAP CGE Â· BTS</p>
         <h1>
           Votre prochain pas
           <br />
           commence ici.
         </h1>
         <p>
-          Les cours et la méthode,
-          <br />à retrouver à votre rythme.
+          Les cours et la mÃ©thode,
+          <br />
+          Ã  retrouver Ã  votre rythme.
         </p>
       </div>
       <div className="card login-card">
@@ -810,7 +812,7 @@ function Login({
                 }
               }}
             >
-              Me déconnecter
+              Me dÃ©connecter
               <SignOut />
             </button>
             {error && <p role="alert">{error}</p>}
@@ -825,7 +827,7 @@ function Login({
             </h2>
             <p>
               {sent
-                ? "Saisissez le code à usage unique envoyé à " + email + "."
+                ? "Saisissez le code Ã  usage unique envoyÃ© Ã  " + email + "."
                 : "Votre adresse de courriel suffit. Vous recevrez un code de connexion."}
             </p>
             <form onSubmit={submit}>
@@ -842,7 +844,7 @@ function Login({
               />
               {sent && (
                 <>
-                  <label htmlFor="otp">Code reçu par courriel</label>
+                  <label htmlFor="otp">Code reÃ§u par courriel</label>
                   <input
                     id="otp"
                     inputMode="numeric"
@@ -864,7 +866,7 @@ function Login({
               )}
               <button className="button primary full" disabled={busy}>
                 {busy
-                  ? "Un instant…"
+                  ? "Un instantâ€¦"
                   : sent
                     ? "Ouvrir mon espace"
                     : "Recevoir mon code"}
@@ -882,15 +884,15 @@ function Login({
               >
                 {cooldown
                   ? "Nouveau code dans " + cooldown + " s"
-                  : "Changer d’adresse ou demander un nouveau code"}
+                  : "Changer dâ€™adresse ou demander un nouveau code"}
               </button>
             )}
             <p className="login-privacy">
               <ShieldCheck size={16} />
-              Le code expire et ne sert qu’une fois.
+              Le code expire et ne sert quâ€™une fois.
             </p>
             <a className="text-link" href="#confidentialite">
-              Comment sont utilisées mes données ?
+              Comment sont utilisÃ©es mes donnÃ©es ?
             </a>
           </>
         )}
@@ -920,11 +922,11 @@ function Admin() {
       <div className="page-title">
         <p className="eyebrow">ADMINISTRATION CAP CGE</p>
         <h1>Tout suivre. Garder la main.</h1>
-        <p>Le site, les comptes et les points à traiter.</p>
+        <p>Le site, les comptes et les points Ã  traiter.</p>
       </div>
       <div className="admin-tabs filter-tabs">
         {[
-          ["vue", "Vue d’ensemble"],
+          ["vue", "Vue dâ€™ensemble"],
           ["comptes", "Comptes"],
           ["entreprise", "Entreprise"],
           ["agents", "Agents"],
@@ -947,17 +949,17 @@ function Admin() {
         <div className="admin-grid">
           <section className="card">
             <Users size={32} />
-            <h2>{data?.counts.accounts ?? "—"}</h2>
-            <p>Comptes enregistrés</p>
+            <h2>{data?.counts.accounts ?? "â€”"}</h2>
+            <p>Comptes enregistrÃ©s</p>
           </section>
           <section className="card">
             <BookOpen size={32} />
             <h2>44</h2>
-            <p>Séances au catalogue</p>
+            <p>SÃ©ances au catalogue</p>
           </section>
           <section className="card">
             <ShieldCheck size={32} />
-            <h2>{data?.counts.active ?? "—"}</h2>
+            <h2>{data?.counts.active ?? "â€”"}</h2>
             <p>Comptes actifs</p>
           </section>
           <section className="card">
@@ -966,7 +968,7 @@ function Admin() {
             {Object.entries(data?.integrations || {}).map(([k, v]) => (
               <p key={k}>
                 <span className={"service-dot " + (v ? "ok" : "")} />
-                {k} · {v ? "Raccordé" : "À raccorder"}
+                {k} Â· {v ? "RaccordÃ©" : "Ã€ raccorder"}
               </p>
             ))}
           </section>
@@ -975,20 +977,20 @@ function Admin() {
       {tab === "comptes" && (
         <div className="card table-scroll">
           <table>
-            <caption>Accès à la plateforme</caption>
+            <caption>AccÃ¨s Ã  la plateforme</caption>
             <thead>
               <tr>
                 <th>Compte</th>
-                <th>Rôle</th>
-                <th>État</th>
-                <th>Accès</th>
+                <th>RÃ´le</th>
+                <th>Ã‰tat</th>
+                <th>AccÃ¨s</th>
               </tr>
             </thead>
             <tbody>
               {accounts.map((a) => (
                 <tr key={a.id}>
                   <td>{a.display_name}</td>
-                  <td>{a.role === "admin" ? "Administrateur" : "Étudiant"}</td>
+                  <td>{a.role === "admin" ? "Administrateur" : "Ã‰tudiant"}</td>
                   <td>{a.active ? "Actif" : "Suspendu"}</td>
                   <td>
                     {a.role !== "admin" && (
@@ -1006,7 +1008,7 @@ function Admin() {
                           }
                         }}
                       >
-                        {a.active ? "Suspendre" : "Réactiver"}
+                        {a.active ? "Suspendre" : "RÃ©activer"}
                       </button>
                     )}
                   </td>
@@ -1016,49 +1018,202 @@ function Admin() {
           </table>
         </div>
       )}
-      {tab === "entreprise" && (
-        <section className="card empty">
-          <ChartLine size={42} />
-          <h2>Les chiffres de l’activité</h2>
-          <p>
-            Aucun service de paiement ni chiffre d’affaires n’est encore
-            raccordé. Les crédits pédagogiques du club ne constituent pas des
-            euros.
-          </p>
-          <a href="#sources" className="text-link">
-            Voir les références et les conditions de mise en service
-            <ArrowRight />
-          </a>
-        </section>
-      )}
-      {tab === "agents" && (
-        <section className="card empty">
-          <Robot size={44} />
-          <h2>Un accès maîtrisé pour vos agents</h2>
-          <p>
-            Aucun agent n’a actuellement accès aux données. Le raccordement doit
-            identifier l’agent, limiter ses actions et permettre de couper son
-            accès. Les publications et changements de droits restent des actions
-            explicites.
-          </p>
-          <p className="pill">Préparé · raccordement à réaliser</p>
-        </section>
-      )}
+      {tab === "entreprise" && <BusinessManager />}
+      {tab === "agents" && <AgentManager />}
       {tab === "journal" && (
         <section className="card">
-          <h2>Dernières actions administratives</h2>
+          <h2>DerniÃ¨res actions administratives</h2>
           {data?.audit.length ? (
             data.audit.map((a: any, i: number) => (
               <p key={i}>
-                {new Date(a.created_at).toLocaleString("fr-FR")} · {a.action}
+                {new Date(a.created_at).toLocaleString("fr-FR")} Â· {a.action}
               </p>
             ))
           ) : (
-            <p>Aucune action enregistrée.</p>
+            <p>Aucune action enregistrÃ©e.</p>
           )}
         </section>
       )}
     </>
+  );
+}
+
+function BusinessManager() {
+  const [tasks, setTasks] = useState<any[]>([]),
+    [title, setTitle] = useState(""),
+    [error, setError] = useState(""),
+    [busy, setBusy] = useState(false);
+  const load = () =>
+    api("admin/tasks")
+      .then(setTasks)
+      .catch((e) => setError(e.message));
+  useEffect(() => {
+    load();
+  }, []);
+  async function save(body: unknown) {
+    if (busy) return;
+    setBusy(true);
+    try {
+      await api("admin/tasks", body);
+      setTitle("");
+      await load();
+      setError("");
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <section className="card">
+      <h2>Mon activité</h2>
+      <p>
+        Une liste de suivi pour les cours, les retours et la préparation de
+        l’entreprise.
+      </p>
+      <form
+        className="admin-form"
+        onSubmit={(e) => {
+          e.preventDefault();
+          save({ title });
+        }}
+      >
+        <label htmlFor="task-title">Une tâche à suivre</label>
+        <input
+          id="task-title"
+          maxLength={200}
+          required
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+        />
+        <button className="button primary" disabled={busy}>
+          Ajouter au suivi
+        </button>
+      </form>
+      {error && (
+        <p role="alert" className="form-error">
+          {error}
+        </p>
+      )}
+      <ul className="admin-task-list">
+        {tasks.map((t) => (
+          <li key={t.id}>
+            <label>
+              <input
+                type="checkbox"
+                checked={t.completed}
+                disabled={busy}
+                onChange={() => save({ id: t.id, completed: !t.completed })}
+              />
+              <span>{t.title}</span>
+            </label>
+          </li>
+        ))}
+      </ul>
+      {!tasks.length && <p>Aucune tâche enregistrée.</p>}
+      <p className="muted">
+        Aucun service de paiement n’est raccordé. Les crédits pédagogiques du
+        club ne constituent pas des euros.
+      </p>
+    </section>
+  );
+}
+function AgentManager() {
+  const [agents, setAgents] = useState<any[]>([]),
+    [name, setName] = useState(""),
+    [token, setToken] = useState(""),
+    [error, setError] = useState(""),
+    [busy, setBusy] = useState(false);
+  const load = () =>
+    api("admin/agents")
+      .then(setAgents)
+      .catch((e) => setError(e.message));
+  useEffect(() => {
+    load();
+  }, []);
+  async function change(body: unknown) {
+    if (busy) return;
+    setBusy(true);
+    setToken("");
+    try {
+      const result = await api("admin/agents", body);
+      if (result.token) setToken(result.token);
+      setName("");
+      await load();
+      setError("");
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <section className="card">
+      <Robot size={38} />
+      <h2>Mes agents</h2>
+      <p>
+        Chaque accès est limité à la lecture des chiffres globaux, sans données
+        personnelles. Il expire après 30 jours et peut être coupé ici. Il ne
+        permet ni publication, ni modification des comptes.
+      </p>
+      <form
+        className="admin-form"
+        onSubmit={(e) => {
+          e.preventDefault();
+          change({ name });
+        }}
+      >
+        <label htmlFor="agent-name">Nom de l’agent</label>
+        <input
+          id="agent-name"
+          maxLength={60}
+          required
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+        />
+        <button className="button primary" disabled={busy}>
+          Créer un accès de lecture
+        </button>
+      </form>
+      {token && (
+        <div className="agent-secret">
+          <label htmlFor="agent-token">
+            Clé affichée une seule fois : à remettre uniquement à votre agent
+          </label>
+          <input id="agent-token" readOnly value={token} />
+          <button className="button lavender" onClick={() => setToken("")}>
+            Masquer la clé
+          </button>
+          <p>
+            Adresse de lecture : {location.origin}/api/v1/overview.
+            Authentification par en-tête Authorization: Bearer.
+          </p>
+        </div>
+      )}
+      {error && (
+        <p role="alert" className="form-error">
+          {error}
+        </p>
+      )}
+      <ul className="admin-task-list">
+        {agents.map((a) => (
+          <li key={a.id}>
+            <strong>{a.name}</strong> · {a.active ? "Actif" : "Révoqué"} ·
+            Expiration le {new Date(a.expires_at).toLocaleDateString("fr-FR")}
+            {a.active && (
+              <button
+                className="button lavender small"
+                disabled={busy}
+                onClick={() => change({ id: a.id })}
+              >
+                Couper l’accès
+              </button>
+            )}
+          </li>
+        ))}
+      </ul>
+      {!agents.length && <p>Aucun accès agent créé.</p>}
+    </section>
   );
 }
 function Legal({ page }: { page: string }) {
@@ -1073,129 +1228,132 @@ function Legal({ page }: { page: string }) {
       {page === "legal" ? (
         <>
           <p className="eyebrow">INFORMATIONS DU SITE</p>
-          <h1>Mentions légales</h1>
-          <h2>Éditeur</h2>
+          <h1>Mentions lÃ©gales</h1>
+          <h2>Ã‰diteur</h2>
           <p>
             {info?.publisher ||
-              "Identité de l’éditeur à renseigner avant ouverture commerciale."}
+              "IdentitÃ© de lâ€™Ã©diteur Ã  renseigner avant ouverture commerciale."}
           </p>
-          <p>{info?.address || "Adresse professionnelle à renseigner."}</p>
+          <p>{info?.address || "Adresse professionnelle Ã  renseigner."}</p>
           <p>
             {info?.registration ||
-              "Immatriculation et informations de l’entreprise à compléter."}
+              "Immatriculation et informations de lâ€™entreprise Ã  complÃ©ter."}
           </p>
           <p>
             {info?.email ? (
               <a href={"mailto:" + info.email}>{info.email}</a>
             ) : (
-              "Contact de publication à renseigner."
+              "Contact de publication Ã  renseigner."
             )}
           </p>
-          <h2>Hébergement</h2>
+          <h2>HÃ©bergement</h2>
           <p>
-            La nouvelle plateforme est préparée pour Vercel ; les comptes et
-            données pour Neon. Les vidéos existantes restent dans un stockage
-            privé Cloudflare R2.
+            La nouvelle plateforme est prÃ©parÃ©e pour Vercel ; les comptes et
+            donnÃ©es pour Neon. Les vidÃ©os existantes restent dans un stockage
+            privÃ© Cloudflare R2.
           </p>
           <h2>Contenus et droits</h2>
           <p>
             Les cours, textes, images et documents conservent leurs attributions
-            et conditions d’utilisation. Leur accès ne constitue pas une
+            et conditions dâ€™utilisation. Leur accÃ¨s ne constitue pas une
             autorisation de reproduction ou de redistribution.
           </p>
           <p>
-            Les conditions commerciales et le droit de rétractation devront être
-            précisés avant toute vente. Aucun paiement n’est proposé dans cette
-            version.
+            Les conditions commerciales et le droit de rÃ©tractation devront
+            Ãªtre prÃ©cisÃ©s avant toute vente. Aucun paiement nâ€™est proposÃ©
+            dans cette version.
           </p>
         </>
       ) : page === "confidentialite" ? (
         <>
-          <p className="eyebrow">VOS DONNÉES</p>
-          <h1>Confidentialité</h1>
+          <p className="eyebrow">VOS DONNÃ‰ES</p>
+          <h1>ConfidentialitÃ©</h1>
           <p>
-            Le compte sert à ouvrir l’espace de formation et à retrouver la
-            progression. La connexion utilise un code à usage unique reçu par
-            courriel. Les données pédagogiques comprennent les réponses, les
-            aides utilisées, la progression et, si vous choisissez de jouer, les
-            points et crédits.
+            Le compte sert Ã  ouvrir lâ€™espace de formation et Ã  retrouver la
+            progression. La connexion utilise un code Ã  usage unique reÃ§u par
+            courriel. Les donnÃ©es pÃ©dagogiques comprennent les rÃ©ponses, les
+            aides utilisÃ©es, la progression et, si vous choisissez de jouer,
+            les points et crÃ©dits.
           </p>
           <h2>Choisir ses usages</h2>
           <p>
-            Le jeu et les classements restent facultatifs. Les retours de bêta
-            sont séparés du travail pédagogique. Aucun outil publicitaire ou
-            mesure d’audience facultative n’est chargé par cette nouvelle
+            Le jeu et les classements restent facultatifs. Les retours de bÃªta
+            sont sÃ©parÃ©s du travail pÃ©dagogique. Aucun outil publicitaire ou
+            mesure dâ€™audience facultative nâ€™est chargÃ© par cette nouvelle
             interface.
           </p>
-          <h2>Stockage et accès</h2>
+          <h2>Stockage et accÃ¨s</h2>
           <p>
-            Les accès aux cours sont vérifiés côté serveur. Les paramètres de
-            région, les durées de conservation, la base légale et les modalités
-            d’exercice des droits doivent être renseignés par le responsable du
-            traitement avant l’ouverture aux élèves.
+            Les accÃ¨s aux cours sont vÃ©rifiÃ©s cÃ´tÃ© serveur. Les paramÃ¨tres
+            de rÃ©gion, les durÃ©es de conservation, la base lÃ©gale et les
+            modalitÃ©s dâ€™exercice des droits doivent Ãªtre renseignÃ©s par le
+            responsable du traitement avant lâ€™ouverture aux Ã©lÃ¨ves.
           </p>
           <p>
-            Les favoris sont conservés dans le navigateur. Les cookies de
+            Les favoris sont conservÃ©s dans le navigateur. Les cookies de
             connexion servent au fonctionnement du compte.
           </p>
           <h2>Assistant et services externes</h2>
           <p>
-            Aucune nouvelle transmission à un service d’IA n’est déclenchée par
-            l’ouverture de ce site. Toute future activation doit préciser le
-            fournisseur et les données envoyées.
+            Aucune nouvelle transmission Ã  un service dâ€™IA nâ€™est
+            dÃ©clenchÃ©e par lâ€™ouverture de ce site. Toute future activation
+            doit prÃ©ciser le fournisseur et les donnÃ©es envoyÃ©es.
           </p>
           <a
             href="https://www.cnil.fr/fr/les-droits-pour-maitriser-vos-donnees-personnelles"
             target="_blank"
             rel="noreferrer"
           >
-            Les droits expliqués par la CNIL
+            Les droits expliquÃ©s par la CNIL
             <ArrowUpRight />
           </a>
         </>
       ) : page === "accessibilite" ? (
         <>
           <p className="eyebrow">UTILISER CAP CGE</p>
-          <h1>Accessibilité</h1>
+          <h1>AccessibilitÃ©</h1>
           <p>
-            L’interface prévoit navigation au clavier, libellés accessibles,
-            zoom et adaptation aux petits écrans. Les animations respectent les
-            préférences de réduction des mouvements.
+            Lâ€™interface prÃ©voit navigation au clavier, libellÃ©s accessibles,
+            zoom et adaptation aux petits Ã©crans. Les animations respectent les
+            prÃ©fÃ©rences de rÃ©duction des mouvements.
           </p>
           <p>
-            Le niveau de conformité n’est pas évalué : aucun audit réglementaire
-            complet n’a été réalisé. Cette page ne constitue pas une déclaration
-            de conformité RGAA.
+            Le niveau de conformitÃ© nâ€™est pas Ã©valuÃ© : aucun audit
+            rÃ©glementaire complet nâ€™a Ã©tÃ© rÃ©alisÃ©. Cette page ne
+            constitue pas une dÃ©claration de conformitÃ© RGAA.
           </p>
           <a
             href="https://accessibilite.numerique.gouv.fr/"
             target="_blank"
             rel="noreferrer"
           >
-            Référentiel officiel d’accessibilité
+            RÃ©fÃ©rentiel officiel dâ€™accessibilitÃ©
             <ArrowUpRight />
           </a>
         </>
       ) : (
         <>
-          <p className="eyebrow">CONCEPTION ET RÉFÉRENCES</p>
+          <p className="eyebrow">CONCEPTION ET RÃ‰FÃ‰RENCES</p>
           <h1>Les sources du projet</h1>
           <p>
-            La direction visuelle reprend l’image de référence fournie par
-            Christian : fond lavande, navigation latérale violette, cartes
-            blanches et typographie géométrique. L’identité de la police
+            La direction visuelle reprend lâ€™image de rÃ©fÃ©rence fournie par
+            Christian : fond lavande, navigation latÃ©rale violette, cartes
+            blanches et typographie gÃ©omÃ©trique. Lâ€™identitÃ© de la police
             originale et les droits des illustrations de cette capture ne sont
-            pas établis. Cette version utilise Manrope et les icônes Phosphor,
-            distribuées sous licences libres.
+            pas Ã©tablis. Cette version utilise Manrope et les icÃ´nes Phosphor,
+            distribuÃ©es sous licences libres.
           </p>
           {[
-            ["Vercel · hébergement et versions", "https://vercel.com/docs"],
-            ["Neon · base de données et connexion", "https://neon.com/docs"],
-            ["GitHub · collaboration et historique", "https://docs.github.com"],
-            ["CNIL · protection des données", "https://www.cnil.fr"],
-            ["W3C · accessibilité", "https://www.w3.org/WAI/"],
-            ["Phosphor · icônes", "https://phosphoricons.com/"],
-            ["Manrope · typographie", "https://github.com/sharanda/manrope"],
+            ["Vercel Â· hÃ©bergement et versions", "https://vercel.com/docs"],
+            ["Neon Â· base de donnÃ©es et connexion", "https://neon.com/docs"],
+            [
+              "GitHub Â· collaboration et historique",
+              "https://docs.github.com",
+            ],
+            ["CNIL Â· protection des donnÃ©es", "https://www.cnil.fr"],
+            ["W3C Â· accessibilitÃ©", "https://www.w3.org/WAI/"],
+            ["Phosphor Â· icÃ´nes", "https://phosphoricons.com/"],
+            ["Manrope Â· typographie", "https://github.com/sharanda/manrope"],
           ].map(([t, u]) => (
             <p key={u}>
               <a href={u} target="_blank" rel="noreferrer">
@@ -1205,8 +1363,8 @@ function Legal({ page }: { page: string }) {
             </p>
           ))}
           <p>
-            La bibliographie détaillée est conservée dans la documentation du
-            dépôt.
+            La bibliographie dÃ©taillÃ©e est conservÃ©e dans la documentation du
+            dÃ©pÃ´t.
           </p>
         </>
       )}
