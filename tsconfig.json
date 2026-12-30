@@ -3,16 +3,12 @@
     "target": "ES2022",
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "module": "ESNext",
-    "moduleResolution": "bundler",
+    "moduleResolution": "Bundler",
     "jsx": "react-jsx",
     "strict": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "noFallthroughCasesInSwitch": true,
     "skipLibCheck": true,
-    "isolatedModules": true,
     "noEmit": true,
-    "types": ["vite/client"]
+    "allowImportingTsExtensions": true
   },
-  "include": ["src"]
+  "include": ["apps/web/src"]
 }

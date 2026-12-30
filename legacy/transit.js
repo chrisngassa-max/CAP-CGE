@@ -1,0 +1,202 @@
+import {DurableObject} from 'cloudflare:workers'
+const tag='__Host-cap'
+const standard={'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Cross-Origin-Resource-Policy':'same-origin','Content-Security-Policy':"default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'self'; base-uri 'none'; object-src 'none'; form-action 'self'",'X-Robots-Tag':'noindex, nofollow'}
+const json=(data,status=200,headers={})=>Response.json(data,{status,headers:{...standard,...headers}})
+const fail=(code=400)=>json({},code)
+const cookie=(s,t)=>({'Set-Cookie':tag+'='+s+'; Path=/; Max-Age='+t+'; HttpOnly; Secure; SameSite=Strict'})
+async function digest(v){
+ const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v))
+ return Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('')
+}
+function assert(ok){if(!ok)throw new Error('Donnée non valide')}
+function quiz(s,q,path,d){
+ const t=s.answers[q.id]??={tries:[],earned:0,hints:[],complete:false,ok:false,percent:100}
+ const keys=q.cles||[q.bonne],options=q.choix||q.etiquettes
+ if(t.complete)return
+ if(path==='/hint'){
+  if(!t.tries.length&&d.step===t.hints.length+1&&d.step<=2){
+   t.hints.push(q.indices[d.step-1]);t.percent=100-25*t.hints.length
+  }
+  return
+ }
+ const a=d.values
+ assert(Array.isArray(a)&&a.length===keys.length&&a.every(x=>Number.isInteger(x)&&x>=0&&x<options.length))
+ if(d.attempt!==1+t.tries.length||(!t.tries.length&&d.seen!==t.hints.length))return
+ if(t.tries.length&&a.some((x,i)=>x===t.tries[0][i]&&x!==keys[i]))return
+ t.tries.push(a);t.hints=[]
+ t.missed=keys.map((v,i)=>v===a[i]?-1:i).filter(i=>i>=0)
+ t.ok=!t.missed.length;t.complete=t.ok||d.attempt===2
+ if(!t.ok){
+  t.percent=t.complete?0:25
+  t.error=q.cles?t.missed.map(i=>['Le choix de l’abréviation ne change pas l’ordre des idées dans le message.','Dans la seconde phrase, Léo écrit toujours pour le même lecteur.'][i]).join(' '):q.retours[a[0]]
+ }else{
+  delete t.error
+  if(s.mode!=='off'){t.earned=q.points*t.percent/100;s.points+=t.earned;s.credits=Math.floor(s.points/10)}
+ }
+ if(t.complete)Object.assign(t,{correct:keys,answer:q.cles?keys.map((v,i)=>(i+1)+' → '+options[v]).join(' · '):String.fromCharCode(65+q.bonne)+'. '+options[q.bonne],memo:q.retenir,explain:q.explication})
+}
+export class Profil extends DurableObject{
+ async fetch(req){
+  const {path,session,body:d,q}=await req.json()
+  const kv=this.ctx.storage.kv
+  const now=Date.now(),sessions=(kv.get('sessions')||[]).filter(x=>x.expires>now)
+  if(path==='/invite'){
+   kv.put('invite',{hash:d.hash,expires:now+1800000})
+   return json({})
+  }
+  if(path==='/join'){
+   if(d.hash){
+    const invitation=kv.get('invite')
+    if(!invitation||invitation.expires<=now||invitation.hash!==d.hash)return fail(403)
+    kv.delete('invite')
+   }
+   kv.put('sessions',[...sessions.slice(-4),{session,expires:now+30*86400000}])
+   return json({})
+  }
+  if(!sessions.some(x=>x.session===session))return fail(401)
+  if(path==='/logout'){kv.put('sessions',sessions.filter(x=>x.session!==session));return json({},200,cookie('',0))}
+  if(path==='/auth')return json({})
+  const s=kv.get('state')||{points:0,credits:0,mode:'off',answers:{},progress:{},demo:[]}
+  if(path==='/state')return json({state:s,owner:true,pc:false,ai:false})
+  if(path==='/owned')return json(s.demo)
+  try{
+   if(path==='/answer'||path==='/hint')quiz(s,q,path,d)
+   else if(path==='/progress'){
+    assert(/^seance-(?:[1-9]|[1-3]\d|4[0-4])$/.test(d.id)&&Number.isFinite(d.time)&&d.time>=0&&d.time<86400)
+    s.progress[d.id]=d.time;s.last=d.id
+   }else if(path==='/mode'){
+    assert(['avatar','plain','off'].includes(d.mode));s.mode=d.mode
+    if(d.mode==='avatar'){assert(Number.isInteger(d.avatar)&&d.avatar>=0&&d.avatar<18);s.avatar=d.avatar}
+   }else if(path==='/buy'){
+    assert(['1','2','3'].includes(d.item))
+    if(s.demo.length&&!s.demo.includes(d.item))return fail(409)
+    s.demo=[d.item]
+   }else if(path==='/reset-demo')s.demo=[]
+   else return fail(404)
+   kv.put('state',s)
+   return json(s)
+  }catch{return fail()}
+ }
+}
+const keyFor=n=>'cap-cge-seance-'+String(n).padStart(2,'0')+'-mobile.mp4'
+async function video(req,env,objectName){
+ const range=req.headers.get('Range')
+ const meta=await env.VIDEOS.head(objectName)
+ if(!meta)return fail(404)
+ const size=meta.size
+ let a=0,b=size-1
+ if(range){
+  const m=/^bytes=(\d*)-(\d*)$/.exec(range)
+  if(!m||(!m[1]&&!m[2]))return fail(416)
+  a=m[1]?Number(m[1]):Math.max(0,size-Number(m[2]))
+  if(m[1]&&m[2])b=Math.min(b,Number(m[2]))
+  if(a>b||a>=size)return new Response(null,{status:416,headers:{...standard,'Content-Range':'bytes */'+size}})
+ }
+ const headers={...standard,'Accept-Ranges':'bytes','Content-Type':'video/mp4','Content-Length':String(b-a+1),'ETag':meta.httpEtag}
+ if(range)headers['Content-Range']='bytes '+a+'-'+b+'/'+size
+ const obj=req.method==='HEAD'?null:await env.VIDEOS.get(objectName,{range:{offset:a,length:b-a+1}})
+ return new Response(obj?.body||null,{status:range?206:200,headers})
+}
+export default {
+ async fetch(req,env){
+  const u=new URL(req.url),path=u.pathname
+  if(u.protocol!=='https:'&&!['127.0.0.1','localhost'].includes(u.hostname))return fail(403)
+  if(path==='/import'&&req.method==='POST'){
+   if(Date.now()>1798414158150||await digest(req.headers.get('X-Import-Key')||'')!=='0c96337dc341d1d870a6450c4be5c5b224c33e202a0e7d1d9c15a06ac8ef8c4f')return fail(403)
+   const n=Number(req.headers.get('X-Course'))
+   if(!Number.isInteger(n)||n<2||n>44)return fail()
+   const key=keyFor(n),op=req.headers.get('X-Step')
+   const bucket=env.VIDEOS,len=Number(req.headers.get('Content-Length'))
+   const exists=async()=>{const info=await bucket.head(key);return info?{size:info.size,etag:info.etag}:null}
+   if(op==='stat')return json({object:await exists()})
+   if(op==='create'){
+    if(await exists())return fail(409)
+    const m=await bucket.createMultipartUpload(key,{httpMetadata:{contentType:'video/mp4',cacheControl:'private, no-store'}})
+    return json({id:m.uploadId})
+   }
+   const id=req.headers.get('X-Upload')
+   if(!id||id.length>1024)return fail()
+   const m=bucket.resumeMultipartUpload(key,id)
+   if(op==='part'){
+    const p=Number(req.headers.get('X-Part'))
+    if(!Number.isInteger(p)||p<1||p>40||len<1||len>16*1024*1024)return fail()
+    const result=await m.uploadPart(p,req.body)
+    return json({etag:result.etag,partNumber:result.partNumber})
+   }
+   if(op==='finish'&&len<8192){
+    if(await exists())return fail(409)
+    const parts=await req.json()
+    if(!Array.isArray(parts)||!parts.length||parts.length>40||parts.some((x,i)=>x.partNumber!==i+1||!x.etag))return fail()
+    const info=await m.complete(parts)
+    return json({size:info.size,etag:info.etag})
+   }
+   if(op==='cancel'){await m.abort();return json({})}
+   return fail()
+  }
+
+  const post=req.method==='POST'
+  if(!post&&!['GET','HEAD'].includes(req.method))return fail(405)
+  if(post&&(req.headers.get('Origin')!==u.origin||!req.headers.get('Content-Type')?.startsWith('application/json')||Number(req.headers.get('Content-Length')??99999)>4096))return fail(403)
+  const asset=async(name)=>{
+   const r=await env.ASSETS.fetch(new Request(u.origin+name))
+   if(r.status!==200)return fail(404)
+   const headers=new Headers(r.headers)
+   for(const [k,v] of Object.entries(standard))headers.set(k,v)
+   return new Response(req.method==='HEAD'?null:r.body,{headers})
+  }
+  const internal=async(name)=>(await env.ASSETS.fetch(u.origin+'/private/'+name+'.json')).json()
+  if(!post&&['/','/style.css','/quiz.css','/app.js','/lora.woff2','/source-sans-3.woff2'].includes(path))return asset(path)
+  let d={}
+  if(post){try{d=await req.json();assert(d&&typeof d==='object')}catch{return fail()}}
+  let session=req.headers.get('Cookie')?.match(/(?:^|; )__Host-cap=([0-9a-f]{64})(?:;|$)/)?.[1]
+  const stub=env.PROFIL.get(env.PROFIL.idFromName('pilote-personnel-v1'))
+  const invoke=(route,q)=>stub.fetch('https://profil.local/',{method:'POST',body:JSON.stringify({path:route,session,body:d,q})})
+  if(post&&(path==='/join'||path==='/invite')){
+   if(!env.ACCESS_HASH||typeof d.token!=='string'||d.token.length!==43)return fail(403)
+   const hash=await digest(d.token)
+   if(path==='/invite'){
+    if(hash!==env.ACCESS_HASH||!/^[a-f0-9]{64}$/.test(d.hash))return fail(403)
+    d={hash:d.hash}
+    return invoke('/invite')
+   }
+   d=hash===env.ACCESS_HASH?{}:{hash}
+   session=crypto.randomUUID().replaceAll('-','')+crypto.randomUUID().replaceAll('-','')
+   const res=await invoke('/join')
+   if(!res.ok)return fail(res.status===403?403:503)
+   return json({},200,cookie(session,2592000))
+  }
+  if(!session)return fail(401)
+  if(!post&&path==='/state')return invoke(path)
+  if(post&&['/mode','/progress','/buy','/reset-demo','/logout'].includes(path))return invoke(path)
+  if(!(await invoke('/auth')).ok)return fail(401)
+  if(post&&['/hint','/answer'].includes(path)){
+   const id=String(d.id),m=/^V(\d\d)-[PS]\d\d-(?:Q)?\d{1,2}$/.exec(id)
+   if(!m||+m[1]<1||+m[1]>44)return fail()
+   const q=(await internal('answers-'+Number(m[1])))[id]
+   if(!q)return fail()
+   return invoke(path,q)
+  }
+  if(post&&path==='/help'){
+   const n=/^seance-(\d{1,2})$/.exec(d.id)?.[1]
+   if(!n||+n<1||+n>44)return fail()
+   const words=String(d.message).toLowerCase().match(/[a-zà-ÿ]{4,}/g)||[]
+   const pages=await internal('pages-'+n)
+   return json(pages.map((s,i)=>({page:i+1,text:s.slice(0,460),score:words.filter(w=>s.toLowerCase().includes(w)).length})).filter(x=>x.score).sort((a,b)=>b.score-a.score).slice(0,2))
+  }
+  if(post)return fail(404)
+  if(path==='/catalog')return asset('/private/catalog.json')
+  if(path==='/available'){
+   const files=await env.VIDEOS.list({prefix:'cap-cge-seance-',limit:100})
+   const keys=new Set(files.objects.filter(o=>o.size>0).map(o=>o.key))
+   return json(Array.from({length:44},(_,i)=>i+1).filter(n=>keys.has(keyFor(n))))
+  }
+  const media=/^\/media\/seance-([1-9]|[1-3]\d|4[0-4])\.mp4$/.exec(path)
+  if(media)return video(req,env,keyFor(media[1]))
+  if(/^\/fiche[123]\.pdf$/.test(path)){
+   if(!(await (await invoke('/owned')).json()).includes(path[6]))return fail(403)
+   return asset(path)
+  }
+  if(/^\/(?:media\/seance-\d{1,2}\.(?:fr\.vtt|pdf)|seance-\d{1,2}\.jpg|(?:equipement|kawaii|comics|manga)\.png)$/.test(path))return asset(path)
+  return fail(404)
+ }
+}

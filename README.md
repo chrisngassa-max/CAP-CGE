@@ -1,87 +1,66 @@
-# CAP CGE — prototype d’interface
+# CAP CGE
 
-Site d’apprentissage asynchrone pour les étudiants de BTS en Culture générale et expression.
-**Prototype de démonstration** : contenus fictifs, dictée simulée, aucune donnée transmise.
+Plateforme de culture générale et expression pour les étudiants de BTS.
 
-## Lancer le projet
+Le projet rassemble les cours, les exercices et le suivi de progression, avec un club facultatif. Le code est organisé pour GitHub, Vercel et Neon. Les vidéos existantes restent dans un stockage privé Cloudflare R2.
 
-```bash
-npm install
+> État : refonte en prévisualisation. Le raccordement Neon et la migration des comptes restent nécessaires avant mise en service. Les pages légales demandent les informations de l’éditeur. Aucun paiement n’est activé.
+
+## Organisation
+
+```text
+apps/web/            Interface React et TypeScript
+api/                 Point d’entrée Vercel
+server/              Identité, autorisations, stockage et routes
+database/migrations/ Migrations Postgres additives
+scripts/             Construction, développement et contrôles
+tests/               Tests des règles métier et des accès
+docs/                Architecture, exploitation, sources et préservation
+legacy/              Sources de production existantes conservées
+archive/             Prototype historique, conservé dans Git
+content/             Supports privés locaux, exclus de Git
+```
+
+## Démarrer
+
+Node.js 22 ou 24 et npm sont nécessaires.
+
+```sh
+npm ci
 npm run dev
 ```
 
-Puis ouvrir <http://127.0.0.1:5174/>. Le serveur écoute uniquement en local.
+Interface : `http://127.0.0.1:18890`. API locale : `127.0.0.1:18891`.
 
-Autres commandes : `npm run build` (version de production dans `dist/`), `npm run typecheck`.
+Sans configuration, le catalogue public et les pages de présentation fonctionnent ; les accès privés sont refusés explicitement. Les supports pédagogiques ne sont jamais servis depuis un répertoire public.
 
-## Écrans
+Copier `.env.example` vers un fichier local non suivi et renseigner les valeurs sur Vercel pour chaque environnement. La connexion utilise Neon Managed Better Auth et son code envoyé par courriel. Aucune clé ne doit commencer par `VITE_` ou être copiée dans le client.
 
-| Adresse | Écran |
-| --- | --- |
-| `#/` | Accueil public |
-| `#/cours` | Espace élève : reprendre, progression, sommaire |
-| `#/cours/s1` | Section : vidéo, passages, PDF, bouton « Commencer les exercices » |
-| `#/cours/s1?passage=s1p2` | Section avec le passage d’un exercice mis en évidence |
-| `#/cours/s1/exercice/1` | Exercice (une question à la fois) |
-| `#/professeur` | Relecture professeur (démonstration, sans authentification) |
+## Contrôles
 
-## Organisation du code
-
-```
-src/
-  styles/tokens.css     variables de design (couleurs vérifiées AA, typographie, espacements)
-  styles/base.css       styles de base, focus visible, lien d’évitement
-  styles/components.css boutons, badges, champs, en-tête, messages
-  styles/pages.css      mise en page de chaque écran
-  data/types.ts         modèle de contenu (sections, passages, exercices, propositions)
-  data/course.ts        COURS FICTIF de démonstration
-  data/proposals.ts     PROPOSITIONS FICTIVES pour la relecture
-  lib/api.ts            futurs points de connexion serveur (tout est simulé ici)
-  lib/store.ts          sauvegarde locale de la démonstration
-  lib/router.ts         navigation par ancre (#/…)
-  components/AnswerField.tsx  champ « Écrire / Dicter » et dictée simulée
-  pages/…               Accueil, Espace élève, Section, Exercice, Relecture professeur
+```sh
+npm run check
+npm run content:verify
 ```
 
-## Système de design
+`check` vérifie TypeScript, les règles sensibles et la construction. `content:verify` exige la copie locale privée : 44 cours, 459 passages, 2 159 exercices. La CI publique n’accède pas aux supports.
 
-- Fond ivoire `#F7F5EF`, surfaces blanches, vert profond `#174C3C` pour les actions.
-- L’ocre sert au texte en `#8A5418` (5,7:1 sur ivoire). `#C98A3A` est réservé à la décoration.
-- Titres en Lora, interface en Source Sans 3. Les polices sont incluses dans le projet.
-- Boutons de 48 px de haut (44 px minimum), focus visible sur tout l’écran, `prefers-reduced-motion` respecté.
-- Un statut est toujours donné par une icône **et** un texte, jamais par la couleur seule.
-- Aucun défilement horizontal à 375 px.
+## Versions
 
-## Fonctions simulées
+- `main` : référence stable ; publication commerciale seulement après raccordements et réception.
+- `preview` : intégration et essais. Les variables et données d’essai doivent être distinctes.
+- Une évolution passe par un commit lisible et une demande de fusion. Aucune réécriture forcée d’historique.
 
-- **Vidéos et PDF** : absents, avec l’état « Support de démonstration non fourni ». Aucun faux lecteur.
-- **Dictée** : aucun micro n’est utilisé et aucun audio n’est envoyé. Le texte affiché porte la mention « Transcription simulée — démonstration ».
-  Un menu permet d’essayer les états : texte reconnu, absence de parole, erreur.
-  Flux : enregistrer ou importer → transcrire → relire et corriger → utiliser ce texte → valider.
-  Le texte s’ajoute par défaut ; le remplacement demande un choix explicite.
-- **Commentaire audio professeur** : simulé, aucun son capté.
-- **Propositions de relecture** : inventées. Elles ne viennent pas du moteur Qwen.
+L’historique initial est conservé. Le prototype du 15 octobre 2026 est archivé dans `archive/`. Les sources actives récupérées de l’hébergement privé sont préservées dans `legacy/`. Les fichiers sensibles et les profils ne sont pas importés dans le dépôt.
 
-## Futurs points de connexion (`src/lib/api.ts`)
+## Documentation
 
-- `POST /api/transcriptions` : envoie **seulement l’audio**, jamais la question, le corrigé ou les éléments attendus.
-  La clé OpenAI reste un secret côté serveur. Une transcription ne valide jamais une réponse.
-- `GET /api/cours/:id` : export du cours validé par le professeur.
-- `POST /api/reponses` : sauvegarde des réponses. Les comptes restent à prévoir.
-- `POST /api/relecture/:id` : décision du professeur.
+- [Architecture et limites](docs/architecture/DECISIONS.md)
+- [Exploitation et mise en service](docs/EXPLOITATION.md)
+- [Sécurité](SECURITY.md)
+- [Sources officielles](docs/SOURCES_OFFICIELLES.md)
+- [Préservation des fichiers](docs/preservation-manifest.json)
 
-## Limites de sauvegarde
+## Droits
 
-Les réponses et les décisions sont enregistrées dans le `localStorage` **de ce navigateur uniquement**,
-sous la clé `capcge-demo-v1`. Il n’y a ni compte, ni sauvegarde entre appareils, ni serveur.
-
-Pour réinitialiser, utiliser le bouton « Réinitialiser la démonstration » en pied de page, ou la console du navigateur :
-
-```js
-localStorage.removeItem('capcge-demo-v1'); location.reload();
-```
-
-## Avant un usage avec une classe
-
-Il faudra mettre en place les comptes, la sauvegarde serveur des réponses, l’hébergement HTTPS (nécessaire au micro sur mobile),
-la gestion des secrets et la durée de conservation des données. Il faudra aussi tester sur de vrais téléphones.
+Le dépôt public contient du code et des métadonnées ; il ne rend pas les cours, PDF, banques de réponses ou vidéos librement réutilisables. L’image de référence est fournie par le commanditaire ; les droits de redistribution doivent être confirmés avant publication commerciale. Les icônes Phosphor sont sous licence MIT ; Manrope sous SIL Open Font License. Le générateur QR historique conserve sa notice MIT.

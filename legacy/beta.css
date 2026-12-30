@@ -1,0 +1,29 @@
+.feedbackLinks,.betaNotice,.caseRow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.feedbackLinks{justify-content:flex-end;margin-top:8px}
+.betaLink{font-size:15px;line-height:1.25;color:#155643;background:transparent;text-decoration:underline;text-underline-offset:3px;padding:10px 6px}
+.betaLink:hover{background:#e8f4ec;color:#133e36}
+#feedbackDialog{width:480px}
+#feedbackDialog h2{margin:0;font-size:23px}
+#feedbackDialog select,.betaBoard select{display:block;font:inherit;color:#123d32;border:1px solid #9db9ae;border-radius:9px;padding:10px;background:white;max-width:100%}
+#feedbackDialog select{width:100%;margin:7px 0 15px}
+#feedbackDialog fieldset{border:1px solid #c8dcd4;border-radius:12px;margin:10px 0;padding:12px;min-width:0}
+#feedbackDialog label{display:block;padding:6px 0}
+#feedbackDialog input[type=radio]{width:18px;height:18px;vertical-align:middle}
+#feedbackDialog details{margin-top:16px}
+#feedbackDialog summary{cursor:pointer;font-weight:600}
+.betaError,.blocage{color:#a02232;font-weight:600}
+.betaError:empty{display:none}
+.betaNotice,.netWarning{margin:15px 0;padding:16px;background:#e4f2eb;border-radius:12px;justify-content:space-between}
+.netWarning{background:#fff0d4;color:#613a0f}
+.betaBoard{max-width:980px;margin:auto}
+.betaStats,.betaGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 26px}
+.betaStats>div,.resultCard{padding:18px;border:1px solid #d5e4d9;border-radius:14px;background:white;font-size:16px}
+.betaStats>div:first-child{background:#133e36;color:white}
+.betaStats strong{display:block;font:700 29px Lora,serif}
+.betaGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.caseRow{justify-content:space-between;padding:15px;border-bottom:1px solid #dde7df;background:white}
+.caseRow small,.resultCard small{color:#425e56}
+.dist{background:#e8b5a9;height:9px;display:flex;border-radius:6px;overflow:hidden;margin-bottom:8px}
+.dist i{background:#20785c}.dist i+i{background:#e6b353}
+@media(max-width:700px){.betaStats{grid-template-columns:repeat(2,minmax(0,1fr))}.betaGrid{grid-template-columns:1fr}.betaStats>div{padding:12px}.betaBoard button{font-size:14px;padding:11px}}
+

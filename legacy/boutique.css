@@ -1,0 +1,18 @@
+.shop .banner{margin:18px 0 26px;gap:14px}
+.shop .banner a{color:#ffda92;font-weight:600}
+.shop .banner .price{font-size:32px;margin-top:3px}
+.shop .grid{margin:16px 0 20px;gap:16px}
+.reward{padding:21px;align-items:flex-start}
+.rewardTitle{display:flex;align-items:center;gap:10px;font-weight:600;color:#1c624e}
+.rewardTitle svg{width:44px;height:44px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;padding:10px;background:#dff3ea;border-radius:12px}
+.reward:nth-child(2) .rewardTitle{color:#984723}
+.reward:nth-child(2) svg{background:#ffead8}
+.reward:nth-child(3) .rewardTitle{color:#465991}
+.reward:nth-child(3) svg{background:#e5eafa}
+.reward h3{margin:16px 0 5px;font-size:22px}
+.reward p{color:#425b52;font-size:16px}
+.reward .free{margin-top:auto;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.reward .btn{font-size:15px;padding:12px}
+.reward small{font-size:14px;color:#17654d}
+.film{width:100%;margin-top:16px;padding-top:13px;border-top:1px solid #dfe7df;color:#53645f;font-size:15px}
+@media(max-width:600px){.shop h1{font-size:26px}.shop .banner,.reward{padding:16px}.shop .banner p{font-size:15px}.shop .banner .price{font-size:26px}.shop h2{font-size:22px}}
