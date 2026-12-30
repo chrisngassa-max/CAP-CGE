@@ -18,16 +18,48 @@ import { authRequest, session } from "./auth.mjs";
 import { LegacyProfile } from "./legacy-profile.mjs";
 import { purge } from "../legacy/beta.mjs";
 const root = path.resolve("content/legacy-assets");
+const supports = process.env.SUPPORTS_S3_ENDPOINT
+  ? new S3Client({
+      endpoint: process.env.SUPPORTS_S3_ENDPOINT,
+      region: process.env.SUPPORTS_S3_REGION,
+      forcePathStyle: true,
+      credentials: {
+        accessKeyId: process.env.SUPPORTS_S3_ACCESS_KEY_ID,
+        secretAccessKey: process.env.SUPPORTS_S3_SECRET_ACCESS_KEY,
+      },
+      requestChecksumCalculation: "WHEN_REQUIRED",
+      responseChecksumValidation: "WHEN_REQUIRED",
+    })
+  : null;
+async function supportBytes(key) {
+  if (supports) {
+    const object = await supports.send(
+      new GetObjectCommand({
+        Bucket: process.env.SUPPORTS_S3_BUCKET,
+        Key: key,
+      }),
+    );
+    return Buffer.from(await object.Body.transformToByteArray());
+  }
+  return readFile(path.join(root, key));
+}
+const contentCache = new Map();
 const json = (data, status = 200) =>
   Response.json(data, {
     status,
     headers: { "Cache-Control": "private, no-store" },
   });
 const fail = (s, t) => json({ error: t }, s);
-const internal = async (name) =>
-  JSON.parse(
-    await readFile(path.join(root, "private", name + ".json"), "utf8"),
-  );
+const internal = async (name) => {
+  if (!contentCache.has(name))
+    contentCache.set(
+      name,
+      JSON.parse(
+        (await supportBytes("private/" + name + ".json")).toString("utf8"),
+      ),
+    );
+  return contentCache.get(name);
+};
 const types = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
@@ -44,7 +76,25 @@ async function asset(name, method) {
   const p = path.resolve(root, name);
   if (!p.startsWith(root + path.sep)) return fail(404, "Ressource inconnue.");
   try {
-    let data = await readFile(p);
+    if (supports && name.endsWith(".pdf")) {
+      const signed = await getSignedUrl(
+        supports,
+        new GetObjectCommand({
+          Bucket: process.env.SUPPORTS_S3_BUCKET,
+          Key: name,
+        }),
+        { expiresIn: 300 },
+      );
+      return new Response(null, {
+        status: 307,
+        headers: {
+          Location: signed,
+          "Cache-Control": "private, no-store",
+          "Referrer-Policy": "no-referrer",
+        },
+      });
+    }
+    let data = await supportBytes(name);
     if (name === "index.html") {
       data = Buffer.from(
         data

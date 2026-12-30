@@ -34,7 +34,23 @@ export async function authRequest(path, req) {
   });
   for (const c of upstream.headers.getSetCookie())
     h.append("Set-Cookie", c.replace(/;\s*Domain=[^;]+/gi, ""));
-  return new Response(upstream.body, { status: upstream.status, headers: h });
+  const data = await upstream.json().catch(() => ({}));
+  if (!upstream.ok) {
+    const code = String(data.code || "");
+    const message = /OTP|CODE/.test(code)
+      ? "Le code est invalide ou a expiré. Demandez un nouveau code."
+      : /RATE|ATTEMPT|TOO_MANY/.test(code)
+        ? "Trop de tentatives. Patientez avant de réessayer."
+        : "La connexion n’a pas abouti. Réessayez dans un instant.";
+    return Response.json(
+      { error: message },
+      { status: upstream.status, headers: h },
+    );
+  }
+  // The browser receives the HttpOnly cookie, never a redundant session token in JSON.
+  if (path === "sign-in/email-otp")
+    return Response.json({ ok: true }, { status: upstream.status, headers: h });
+  return Response.json(data, { status: upstream.status, headers: h });
 }
 export async function session(req) {
   const response = await authRequest(
