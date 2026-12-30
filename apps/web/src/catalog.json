@@ -1,0 +1,354 @@
+[
+  {
+    "id": "seance-1",
+    "number": 1,
+    "title": "CGE : origine, ambitions et finalités",
+    "chapters": 12,
+    "questions": 64,
+    "duration": 3890
+  },
+  {
+    "id": "seance-2",
+    "number": 2,
+    "title": "Du bac général à la CGE",
+    "chapters": 12,
+    "questions": 68,
+    "duration": 3899
+  },
+  {
+    "id": "seance-3",
+    "number": 3,
+    "title": "Du bac technologique et professionnel à la CGE",
+    "chapters": 12,
+    "questions": 67,
+    "duration": 3704
+  },
+  {
+    "id": "seance-4",
+    "number": 4,
+    "title": "Découvrir l’épreuve de CGE",
+    "chapters": 12,
+    "questions": 68,
+    "duration": 3899
+  },
+  {
+    "id": "seance-5",
+    "number": 5,
+    "title": "Le corpus en Culture Générale et Expression",
+    "chapters": 11,
+    "questions": 57,
+    "duration": 3840
+  },
+  {
+    "id": "seance-6",
+    "number": 6,
+    "title": "Compétences nécessaires et à développer pour réussir les questions sur corpus",
+    "chapters": 11,
+    "questions": 66,
+    "duration": 3899
+  },
+  {
+    "id": "seance-7",
+    "number": 7,
+    "title": "Comment sont notées les questions sur le corpus ?",
+    "chapters": 11,
+    "questions": 62,
+    "duration": 3739
+  },
+  {
+    "id": "seance-8",
+    "number": 8,
+    "title": "La méthode d'analyse des questions sur le corpus",
+    "chapters": 11,
+    "questions": 58,
+    "duration": 4018
+  },
+  {
+    "id": "seance-9",
+    "number": 9,
+    "title": "Reconnaître et maîtriser les questions sur le corpus",
+    "chapters": 13,
+    "questions": 72,
+    "duration": 4022
+  },
+  {
+    "id": "seance-10",
+    "number": 10,
+    "title": "Comment analyser un texte argumentatif · partie 1",
+    "chapters": 11,
+    "questions": 68,
+    "duration": 3594
+  },
+  {
+    "id": "seance-11",
+    "number": 11,
+    "title": "Comment analyser un texte argumentatif · partie 2",
+    "chapters": 11,
+    "questions": 64,
+    "duration": 3531
+  },
+  {
+    "id": "seance-12",
+    "number": 12,
+    "title": "Application de la méthode d’analyse d’un texte argumentatif",
+    "chapters": 11,
+    "questions": 59,
+    "duration": 3679
+  },
+  {
+    "id": "seance-13",
+    "number": 13,
+    "title": "Comment analyser un document journalistique",
+    "chapters": 11,
+    "questions": 66,
+    "duration": 3631
+  },
+  {
+    "id": "seance-14",
+    "number": 14,
+    "title": "Application de la méthode d’analyse d’un document journalistique",
+    "chapters": 12,
+    "questions": 63,
+    "duration": 3756
+  },
+  {
+    "id": "seance-15",
+    "number": 15,
+    "title": "Comment analyser un texte littéraire avec la méthode QQOQCCP",
+    "chapters": 10,
+    "questions": 52,
+    "duration": 3591
+  },
+  {
+    "id": "seance-16",
+    "number": 16,
+    "title": "Application de la méthode d’analyse d’un texte littéraire",
+    "chapters": 10,
+    "questions": 51,
+    "duration": 3407
+  },
+  {
+    "id": "seance-17",
+    "number": 17,
+    "title": "Comment analyser les documents iconographiques et statistiques",
+    "chapters": 12,
+    "questions": 68,
+    "duration": 3700
+  },
+  {
+    "id": "seance-18",
+    "number": 18,
+    "title": "Appliquer la méthode d’analyse iconographique et statistique",
+    "chapters": 11,
+    "questions": 62,
+    "duration": 3599
+  },
+  {
+    "id": "seance-19",
+    "number": 19,
+    "title": "Le tableau de confrontation en CGE",
+    "chapters": 10,
+    "questions": 56,
+    "duration": 3451
+  },
+  {
+    "id": "seance-20",
+    "number": 20,
+    "title": "Application de la méthode du tableau de confrontation",
+    "chapters": 11,
+    "questions": 67,
+    "duration": 3889
+  },
+  {
+    "id": "seance-21",
+    "number": 21,
+    "title": "Élaborer des pistes de réflexion précises",
+    "chapters": 11,
+    "questions": 62,
+    "duration": 3903
+  },
+  {
+    "id": "seance-22",
+    "number": 22,
+    "title": "Transformer les pistes de réflexion en élément de réponse",
+    "chapters": 12,
+    "questions": 72,
+    "duration": 3899
+  },
+  {
+    "id": "seance-23",
+    "number": 23,
+    "title": "Du tableau de confrontation à la réponse structurée",
+    "chapters": 11,
+    "questions": 66,
+    "duration": 3725
+  },
+  {
+    "id": "seance-24",
+    "number": 24,
+    "title": "Qu'est-ce que l'essai en CGE",
+    "chapters": 10,
+    "questions": 56,
+    "duration": 3623
+  },
+  {
+    "id": "seance-25",
+    "number": 25,
+    "title": "Compétences à travailler pour réussir l’essai",
+    "chapters": 9,
+    "questions": 48,
+    "duration": 3390
+  },
+  {
+    "id": "seance-26",
+    "number": 26,
+    "title": "Comment l’essai est-il noté ?",
+    "chapters": 11,
+    "questions": 58,
+    "duration": 3645
+  },
+  {
+    "id": "seance-27",
+    "number": 27,
+    "title": "Comment analyser la question d'essai",
+    "chapters": 11,
+    "questions": 60,
+    "duration": 3780
+  },
+  {
+    "id": "seance-28",
+    "number": 28,
+    "title": "Trouver un plan efficace pour l’essai en BTS CGE",
+    "chapters": 12,
+    "questions": 68,
+    "duration": 3847
+  },
+  {
+    "id": "seance-29",
+    "number": 29,
+    "title": "Questions et plans adaptés",
+    "chapters": 12,
+    "questions": 67,
+    "duration": 3849
+  },
+  {
+    "id": "seance-30",
+    "number": 30,
+    "title": "Rédiger un essai",
+    "chapters": 11,
+    "questions": 59,
+    "duration": 3882
+  },
+  {
+    "id": "seance-31",
+    "number": 31,
+    "title": "Appliquer la méthode de l'essai à un sujet",
+    "chapters": 11,
+    "questions": 59,
+    "duration": 3616
+  },
+  {
+    "id": "seance-32",
+    "number": 32,
+    "title": "Entrer dans le thème : les mots essentiels du vrai et du faux",
+    "chapters": 10,
+    "questions": 20,
+    "duration": 4128
+  },
+  {
+    "id": "seance-33",
+    "number": 33,
+    "title": "Les grandes tensions du thème",
+    "chapters": 8,
+    "questions": 16,
+    "duration": 3533
+  },
+  {
+    "id": "seance-34",
+    "number": 34,
+    "title": "Vrai, faux, mensonge : pourquoi clarifier ?",
+    "chapters": 8,
+    "questions": 16,
+    "duration": 3805
+  },
+  {
+    "id": "seance-35",
+    "number": 35,
+    "title": "L’authenticité, la copie et la contrefaçon",
+    "chapters": 8,
+    "questions": 16,
+    "duration": 3711
+  },
+  {
+    "id": "seance-36",
+    "number": 36,
+    "title": "Pourquoi pouvons-nous nous tromper de bonne foi ?",
+    "chapters": 10,
+    "questions": 20,
+    "duration": 3916
+  },
+  {
+    "id": "seance-37",
+    "number": 37,
+    "title": "Faut-il toujours dire la vérité ?",
+    "chapters": 8,
+    "questions": 16,
+    "duration": 3935
+  },
+  {
+    "id": "seance-38",
+    "number": 38,
+    "title": "Comment fabrique-t-on une fausse vérité ?",
+    "chapters": 9,
+    "questions": 18,
+    "duration": 3756
+  },
+  {
+    "id": "seance-39",
+    "number": 39,
+    "title": "Peut-on encore faire confiance aux médias ?",
+    "chapters": 9,
+    "questions": 18,
+    "duration": 3630
+  },
+  {
+    "id": "seance-40",
+    "number": 40,
+    "title": "Peut-on encore croire ce que l’on voit ?",
+    "chapters": 8,
+    "questions": 16,
+    "duration": 3567
+  },
+  {
+    "id": "seance-41",
+    "number": 41,
+    "title": "Comment la science établit-elle la vérité ?",
+    "chapters": 9,
+    "questions": 18,
+    "duration": 3748
+  },
+  {
+    "id": "seance-42",
+    "number": 42,
+    "title": "Justice et témoignage : comment établir les faits ?",
+    "chapters": 8,
+    "questions": 16,
+    "duration": 3443
+  },
+  {
+    "id": "seance-43",
+    "number": 43,
+    "title": "La fiction peut-elle être plus vraie que la réalité ?",
+    "chapters": 8,
+    "questions": 16,
+    "duration": 3683
+  },
+  {
+    "id": "seance-44",
+    "number": 44,
+    "title": "Pourquoi aimons-nous nous laisser tromper ?",
+    "chapters": 10,
+    "questions": 20,
+    "duration": 3635
+  }
+]
